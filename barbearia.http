@@ -1,0 +1,182 @@
+@api = http://localhost:5000
+
+### Boas-vindas (200)
+GET {{api}}/
+
+### ==========================================
+### BARBEARIA
+### ==========================================
+
+### Consulta dados da barbearia (200)
+GET {{api}}/barbearia
+
+### Atualiza dados da barbearia (200)
+PUT {{api}}/barbearia
+Content-Type: application/json
+
+{
+  "nome": "Barbearia Navalha de Ouro",
+  "telefone": "(49) 99999-0000",
+  "endereco": {
+    "rua": "Av. Brasil",
+    "numero": "456",
+    "cidade": "Pinhalzinho"
+  }
+}
+
+### ==========================================
+### SERVIÇOS
+### ==========================================
+
+### Lista todos os serviços (200)
+GET {{api}}/servicos
+
+### Filtra serviços pelo nome (200)
+GET {{api}}/servicos?nome=corte
+
+### Busca serviço por ID existente (200)
+GET {{api}}/servicos/1
+
+### Busca serviço por ID inexistente (404)
+GET {{api}}/servicos/999
+
+### Cria um novo serviço (201)
+POST {{api}}/servicos
+Content-Type: application/json
+
+{
+  "nome": "Sobrancelha",
+  "duracaoMinutos": 15,
+  "precoTabela": 20.00
+}
+
+### Erro ao criar serviço com preço inválido (400)
+POST {{api}}/servicos
+Content-Type: application/json
+
+{
+  "nome": "Serviço Inválido",
+  "duracaoMinutos": 30,
+  "precoTabela": 0
+}
+
+### Atualiza um serviço existente (200)
+PUT {{api}}/servicos/1
+Content-Type: application/json
+
+{
+  "nome": "Corte Masculino Tesoura",
+  "duracaoMinutos": 35,
+  "precoTabela": 45.00
+}
+
+### Remove o serviço 4 criado acima (204)
+DELETE {{api}}/servicos/4
+
+### ==========================================
+### BARBEIROS
+### ==========================================
+
+### Lista todos os barbeiros (200)
+GET {{api}}/barbeiros
+
+### Filtra barbeiros por especialidade (200)
+GET {{api}}/barbeiros?especialidade=barba
+
+### Cria um novo barbeiro (201)
+POST {{api}}/barbeiros
+Content-Type: application/json
+
+{
+  "nome": "Rafael Lima",
+  "telefone": "(49) 99933-3333",
+  "especialidades": ["Navalhado", "Platinado"]
+}
+
+### Erro ao buscar barbeiro inexistente (404)
+GET {{api}}/barbeiros/999
+
+### ==========================================
+### CLIENTES
+### ==========================================
+
+### Lista todos os clientes (200)
+GET {{api}}/clientes
+
+### Filtra clientes pelo nome (200)
+GET {{api}}/clientes?nome=joao
+
+### Cria um novo cliente (201)
+POST {{api}}/clientes
+Content-Type: application/json
+
+{
+  "nome": "Mateus Ferreira",
+  "telefone": "(49) 98833-3333"
+}
+
+### Erro ao criar cliente sem nome (400)
+POST {{api}}/clientes
+Content-Type: application/json
+
+{
+  "nome": "",
+  "telefone": "(49) 98833-3333"
+}
+
+### ==========================================
+### AGENDAMENTOS
+### ==========================================
+
+### Lista todos os agendamentos (200)
+GET {{api}}/agendamentos
+
+### Filtra agendamentos por status (200)
+GET {{api}}/agendamentos?status=Pendente
+
+### Erro ao filtrar por status inválido (400)
+GET {{api}}/agendamentos?status=Atrasado
+
+### Cria um novo agendamento (201)
+POST {{api}}/agendamentos
+Content-Type: application/json
+
+{
+  "clienteId": 1,
+  "barbeiroId": 2,
+  "dataHora": "2026-12-01T15:30:00",
+  "itens": [
+    {
+      "servicoId": 1,
+      "precoPraticado": 40.00
+    }
+  ]
+}
+
+### Erro ao agendar para cliente inexistente (400)
+POST {{api}}/agendamentos
+Content-Type: application/json
+
+{
+  "clienteId": 999,
+  "barbeiroId": 1,
+  "dataHora": "2026-12-01T15:30:00",
+  "itens": [
+    {
+      "servicoId": 1,
+      "precoPraticado": 40.00
+    }
+  ]
+}
+
+### Conclui o agendamento 1 com nota e comentário (200)
+PUT {{api}}/agendamentos/1/conclusao
+Content-Type: application/json
+
+{
+  "notaAvaliacao": 5,
+  "comentarioAvaliacao": "Corte perfeito!"
+}
+
+### Remove o agendamento 2 (204)
+DELETE {{api}}/agendamentos/2
